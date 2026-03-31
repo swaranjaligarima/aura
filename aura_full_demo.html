@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Serif:ital@0;1&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#1a0e1c;--rose:#c87898;--rb:rgba(200,120,152,.28);--rf:rgba(200,120,152,.12);
+  --gold:#c9a84c;--gf:rgba(201,168,76,.14);--gb:rgba(201,168,76,.30);
+  --teal:#7ab8a8;--tf:rgba(122,184,168,.12);--tb:rgba(122,184,168,.28);
+  --lav:#a89cd4;--lf:rgba(168,156,212,.12);--lb:rgba(168,156,212,.28);
+  --ton:rgba(242,228,240,.93);--tmid:rgba(240,220,235,.62);--tdim:rgba(240,220,235,.34);
+}
+body{font-family:'Cormorant Garamond',serif;background:#0d070f;display:flex;align-items:flex-start;justify-content:center;padding:20px 10px 40px;min-height:100vh;}
+.shell{width:360px;background:var(--bg);border-radius:42px;overflow:hidden;position:relative;display:flex;flex-direction:column;min-height:720px;}
+.amb{position:absolute;border-radius:50%;pointer-events:none;z-index:0;}
+.a1{width:320px;height:320px;background:radial-gradient(circle,rgba(200,100,150,.09) 0%,transparent 70%);top:-90px;right:-70px;}
+.a2{width:240px;height:240px;background:radial-gradient(circle,rgba(120,55,165,.07) 0%,transparent 70%);bottom:-50px;left:-40px;}
+.scr{display:none;flex-direction:column;flex:1;overflow-y:auto;position:relative;z-index:1;padding-bottom:88px;}
+.scr.on{display:flex;}
+.sbar{display:flex;justify-content:space-between;padding:14px 26px 0;font-size:11px;color:var(--tdim);letter-spacing:.04em;flex-shrink:0;}
+
+/* ── REAL LOGO (actual image) ── */
+.logo-img{width:28px;height:28px;object-fit:contain;display:block;}
+.logo-img-sm{width:22px;height:22px;object-fit:contain;display:block;}
+.logo-img-lg{width:52px;height:52px;object-fit:contain;display:block;}
+.logo-img-xl{width:72px;height:72px;object-fit:contain;display:block;}
+.logo-bg{background:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+
+/* avatar with logo */
+.avatar{width:36px;height:36px;border-radius:50%;background:#0d0008;border:1.5px solid var(--rb);display:flex;align-items:center;justify-content:center;}
+.notif{width:32px;height:32px;border-radius:50%;background:rgba(200,120,152,.08);border:1px solid var(--rb);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;}
+.notif-dot{position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--rose);}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 24px 0;flex-shrink:0;position:relative;z-index:1;}
+.tb-icons{display:flex;align-items:center;gap:10px;}
+.tb-left{display:flex;flex-direction:column;gap:2px;}
+.tb-greeting{font-size:10px;letter-spacing:.20em;text-transform:uppercase;color:var(--tdim);}
+.tb-name{font-family:'Instrument Serif',serif;font-style:italic;font-size:24px;color:var(--ton);}
+.tb-title{font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;color:var(--ton);}
+.tb-pts{display:flex;align-items:center;gap:6px;padding:6px 13px;background:var(--gf);border:1px solid var(--gb);border-radius:100px;}
+.pts-num{font-family:'Instrument Serif',serif;font-style:italic;font-size:17px;color:var(--gold);line-height:1;}
+.pts-lbl{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(201,168,76,.65);}
+
+/* tabs */
+.tabs{display:flex;margin:14px 20px 0;background:rgba(200,120,152,.06);border:1px solid rgba(200,120,152,.15);border-radius:100px;padding:3px;flex-shrink:0;position:relative;z-index:1;}
+.tab{flex:1;text-align:center;padding:8px 4px;border-radius:100px;font-size:11.5px;letter-spacing:.04em;color:var(--tdim);cursor:pointer;transition:all .22s;}
+.tab.on{background:linear-gradient(135deg,rgba(200,120,152,.32),rgba(150,70,120,.38));color:rgba(232,196,212,.95);border:1px solid rgba(200,120,152,.4);}
+
+/* section head */
+.sh{display:flex;align-items:center;justify-content:space-between;padding:18px 24px 10px;}
+.sh-t{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--tdim);}
+.sh-l{font-style:italic;font-size:12px;color:var(--rose);opacity:.7;cursor:pointer;}
+
+/* ─── SPLASH ─── */
+#splash{background:var(--bg);}
+.splash-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;gap:18px;}
+.splash-logo{width:90px;height:90px;background:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.splash-title{font-family:'Instrument Serif',serif;font-style:italic;font-size:44px;letter-spacing:.16em;color:var(--ton);line-height:1;}
+.splash-sub{font-size:14.5px;color:var(--tmid);line-height:1.7;max-width:250px;font-weight:300;}
+.splash-btn{padding:13px 38px;border-radius:100px;background:linear-gradient(135deg,rgba(200,120,152,.33),rgba(150,70,120,.4));border:1px solid rgba(200,120,152,.48);font-family:'Cormorant Garamond',serif;font-size:15.5px;letter-spacing:.08em;color:rgba(232,196,212,.95);cursor:pointer;transition:all .2s;}
+.splash-btn:hover{background:linear-gradient(135deg,rgba(200,120,152,.5),rgba(150,70,120,.58));}
+.splash-sign{font-size:11.5px;color:var(--tdim);}
+
+/* ─── HOME ─── */
+.cycle-card{margin:18px 20px 0;background:rgba(200,120,152,.06);border:1px solid var(--rb);border-radius:20px;padding:18px;display:flex;align-items:center;gap:16px;}
+.ring-wrap{position:relative;width:80px;height:80px;flex-shrink:0;}
+.ring-wrap svg{position:absolute;top:0;left:0;}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring-day{font-family:'Instrument Serif',serif;font-style:italic;font-size:24px;color:var(--ton);line-height:1;}
+.ring-lbl{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--tdim);margin-top:1px;}
+.cycle-phase{font-family:'Instrument Serif',serif;font-style:italic;font-size:17px;color:var(--ton);margin-bottom:4px;}
+.cycle-sub{font-size:12px;color:var(--tmid);line-height:1.5;margin-bottom:9px;}
+.cycle-pill{display:inline-block;padding:4px 11px;border-radius:100px;background:rgba(200,120,152,.14);border:1px solid rgba(200,120,152,.32);font-size:10px;color:var(--rose);}
+.aura-card{margin:0 20px;background:rgba(200,120,152,.07);border:1px solid rgba(200,120,152,.22);border-radius:18px;padding:16px;}
+.ac-header{display:flex;align-items:center;gap:9px;margin-bottom:11px;}
+.ac-sym{width:28px;height:28px;border-radius:50%;background:#000;border:1px solid rgba(200,120,152,.3);display:flex;align-items:center;justify-content:center;}
+.ac-badge{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);opacity:.75;}
+.ac-text{font-family:'Instrument Serif',serif;font-style:italic;font-size:14px;color:var(--ton);line-height:1.62;margin-bottom:12px;}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;}
+.tag{padding:4px 11px;border-radius:100px;font-size:10.5px;letter-spacing:.02em;}
+.tg{background:rgba(201,168,76,.14);border:1px solid var(--gb);color:var(--gold);}
+.tt{background:rgba(122,184,168,.12);border:1px solid var(--tb);color:var(--teal);}
+.tr{background:rgba(200,120,152,.14);border:1px solid var(--rb);color:var(--rose);}
+.tl{background:rgba(168,156,212,.12);border:1px solid var(--lb);color:var(--lav);}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 20px;}
+.ic{background:rgba(200,120,152,.05);border:1px solid rgba(200,120,152,.13);border-radius:16px;padding:14px 13px 12px;}
+.ic-icon{font-size:16px;margin-bottom:8px;display:block;}
+.ic-lbl{font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px;}
+.ic-val{font-family:'Instrument Serif',serif;font-style:italic;font-size:19px;line-height:1;color:var(--ton);margin-bottom:3px;}
+.ic-tr{font-size:10.5px;line-height:1.4;}
+.ic-bar{height:3px;border-radius:2px;background:rgba(200,120,152,.12);margin-top:10px;overflow:hidden;}
+.ic-bf{height:100%;border-radius:2px;}
+.sl .ic-lbl,.sl .ic-tr{color:var(--teal);} .sl .ic-bf{background:var(--teal);width:72%;}
+.en .ic-lbl,.en .ic-tr{color:var(--gold);} .en .ic-bf{background:var(--gold);width:55%;}
+.mo .ic-lbl,.mo .ic-tr{color:var(--lav);}  .mo .ic-bf{background:var(--lav);width:68%;}
+.st .ic-lbl,.st .ic-tr{color:var(--rose);} .st .ic-bf{background:var(--rose);width:62%;}
+.pf{margin:10px 20px 0;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.24);border-radius:16px;padding:14px;display:flex;gap:11px;cursor:pointer;}
+.pf-icon{width:30px;height:30px;border-radius:50%;background:rgba(201,168,76,.14);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:1px;}
+.pf-t{font-size:12.5px;color:var(--ton);margin-bottom:3px;}
+.pf-s{font-size:11px;color:var(--tdim);line-height:1.5;}
+.pf-a{font-size:14px;color:rgba(201,168,76,.5);flex-shrink:0;margin-top:2px;}
+.mood-card{margin:10px 20px 0;background:rgba(200,120,152,.05);border:1px solid rgba(200,120,152,.15);border-radius:16px;padding:14px 16px;}
+.mood-row{display:flex;justify-content:space-between;}
+.mood-item{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;}
+.mood-emoji{width:42px;height:42px;border-radius:50%;background:rgba(200,120,152,.07);border:1px solid rgba(200,120,152,.18);display:flex;align-items:center;justify-content:center;font-size:19px;transition:all .18s;}
+.mood-item.on .mood-emoji{background:rgba(200,120,152,.22);border-color:rgba(200,120,152,.55);}
+.mood-word{font-size:9px;color:var(--tdim);letter-spacing:.04em;}
+
+/* ─── DIARY ─── */
+.j-hdr{display:flex;align-items:center;justify-content:space-between;padding:18px 24px 0;}
+.j-ttl{font-family:'Instrument Serif',serif;font-style:italic;font-size:27px;color:var(--ton);}
+.j-new{padding:8px 18px;border-radius:100px;background:linear-gradient(135deg,rgba(200,120,152,.28),rgba(150,70,120,.36));border:1px solid rgba(200,120,152,.44);font-size:13px;letter-spacing:.05em;color:rgba(232,196,212,.92);cursor:pointer;}
+.srch{margin:16px 22px 0;background:rgba(200,120,152,.06);border:1px solid rgba(200,120,152,.18);border-radius:100px;padding:10px 16px;display:flex;align-items:center;gap:9px;}
+.srch span{font-size:13.5px;color:var(--tdim);}
+.frow{display:flex;gap:7px;padding:12px 22px 0;overflow-x:auto;scrollbar-width:none;}
+.frow::-webkit-scrollbar{display:none;}
+.fc{padding:5px 14px;border-radius:100px;font-size:11.5px;white-space:nowrap;cursor:pointer;border:1px solid rgba(200,120,152,.2);background:rgba(200,120,152,.05);color:var(--tmid);transition:all .18s;}
+.fc.on{background:rgba(200,120,152,.18);border-color:rgba(200,120,152,.5);color:rgba(232,196,212,.95);}
+.streak{margin:14px 22px 0;background:rgba(200,120,152,.06);border:1px solid rgba(200,120,152,.15);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px;}
+.stn{font-family:'Instrument Serif',serif;font-style:italic;font-size:36px;color:var(--ton);line-height:1;flex-shrink:0;}
+.st-body{flex:1;}
+.st-t{font-size:13px;color:var(--tmid);margin-bottom:2px;}
+.st-s{font-size:11px;color:var(--tdim);margin-bottom:8px;}
+.st-dots{display:flex;gap:4px;}
+.sd{width:22px;height:4px;border-radius:2px;}
+.mgrp{margin:18px 0 0;}
+.mlbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--tdim);padding:0 24px;margin-bottom:11px;}
+.entry{margin:0 22px 9px;background:rgba(200,120,152,.05);border:1px solid rgba(200,120,152,.12);border-radius:18px;padding:14px 14px 12px;cursor:pointer;transition:all .18s;overflow:hidden;}
+.entry:hover{border-color:rgba(200,120,152,.28);}
+.entry.er{border-left:2.5px solid rgba(200,120,152,.5);}
+.entry.eg{border-left:2.5px solid rgba(201,168,76,.5);}
+.entry.et{border-left:2.5px solid rgba(122,184,168,.44);}
+.entry.el{border-left:2.5px solid rgba(168,156,212,.44);}
+.et-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:9px;gap:10px;}
+.et-meta{flex:1;}
+.et-date{font-size:10px;color:var(--tdim);letter-spacing:.05em;margin-bottom:2px;display:block;}
+.et-title{font-family:'Instrument Serif',serif;font-style:italic;font-size:15.5px;color:var(--ton);line-height:1.25;}
+.et-mood{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.et-prev{font-size:12px;color:var(--tmid);line-height:1.58;margin-bottom:10px;}
+.et-foot{display:flex;align-items:center;justify-content:space-between;}
+.et-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.etag{padding:3px 9px;border-radius:100px;font-size:10px;}
+.et-type{font-size:10px;color:var(--tdim);letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;gap:4px;}
+.wv-row{display:flex;align-items:center;gap:2px;height:13px;}
+.wv{width:2.5px;border-radius:1.5px;background:rgba(200,120,152,.44);}
+
+/* ─── TELECONSULT ─── */
+.rec-banner{margin:14px 20px 0;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.24);border-radius:16px;padding:14px;display:flex;gap:11px;}
+.rb-icon{width:30px;height:30px;border-radius:50%;background:rgba(201,168,76,.14);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.rb-tag{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);opacity:.75;margin-bottom:4px;}
+.rb-text{font-size:12.5px;color:var(--ton);line-height:1.55;}
+.rb-cta{display:inline-block;margin-top:9px;padding:5px 13px;border-radius:100px;background:rgba(201,168,76,.18);border:1px solid rgba(201,168,76,.38);font-size:11px;color:var(--gold);cursor:pointer;}
+.spec{margin:0 20px 9px;background:rgba(200,120,152,.05);border:1px solid rgba(200,120,152,.13);border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:12px;}
+.sp-top{display:flex;gap:12px;align-items:flex-start;}
+.sp-av{width:50px;height:50px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:21px;position:relative;}
+.sp-av-t{background:rgba(122,184,168,.14);border:1px solid rgba(122,184,168,.28);}
+.sp-av-l{background:rgba(168,156,212,.12);border:1px solid rgba(168,156,212,.26);}
+.sp-av-r{background:rgba(200,120,152,.12);border:1px solid rgba(200,120,152,.26);}
+.sp-badge{position:absolute;bottom:-3px;right:-3px;width:15px;height:15px;border-radius:50%;background:#1a0e1c;display:flex;align-items:center;justify-content:center;font-size:8px;}
+.sp-info{flex:1;}
+.sp-name{font-family:'Instrument Serif',serif;font-style:italic;font-size:16px;color:var(--ton);line-height:1.2;margin-bottom:2px;}
+.sp-role{font-size:11px;color:var(--tmid);margin-bottom:6px;}
+.sp-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.sp-mid{display:flex;gap:8px;align-items:center;}
+.sp-stars{display:flex;gap:2px;}
+.sp-star{font-size:11px;}
+.sp-rn{font-size:11.5px;color:var(--tmid);}
+.sp-rc{font-size:10.5px;color:var(--tdim);}
+.sp-next{font-size:11px;color:var(--tdim);}
+.sp-next span{color:var(--teal);}
+.sp-bot{display:flex;align-items:center;justify-content:space-between;}
+.sp-cost{display:flex;align-items:baseline;gap:3px;}
+.sp-cn{font-family:'Instrument Serif',serif;font-style:italic;font-size:19px;color:var(--gold);}
+.sp-cl{font-size:11px;color:rgba(201,168,76,.6);}
+.sp-bk{padding:8px 18px;border-radius:100px;background:linear-gradient(135deg,rgba(200,120,152,.3),rgba(150,70,120,.38));border:1px solid rgba(200,120,152,.44);font-size:13px;letter-spacing:.04em;color:rgba(232,196,212,.93);cursor:pointer;font-family:'Cormorant Garamond',serif;}
+.past{margin:0 20px 8px;background:rgba(200,120,152,.04);border:1px solid rgba(200,120,152,.1);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:11px;}
+.past-av{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.past-name{font-size:13px;color:var(--ton);margin-bottom:2px;}
+.past-date{font-size:10.5px;color:var(--tdim);}
+.past-action{font-style:italic;font-size:12px;color:var(--rose);opacity:.7;cursor:pointer;margin-left:auto;}
+
+/* ─── CREDITS ─── */
+.bal-card{margin:14px 20px 0;background:linear-gradient(135deg,rgba(201,168,76,.1),rgba(200,120,152,.08));border:1px solid rgba(201,168,76,.28);border-radius:20px;padding:18px;position:relative;overflow:hidden;}
+.bal-card::before{content:'';position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.12) 0%,transparent 70%);top:-50px;right:-30px;}
+.bal-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
+.bal-lbl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(201,168,76,.65);margin-bottom:6px;}
+.bal-num{font-family:'Instrument Serif',serif;font-style:italic;font-size:48px;color:var(--gold);line-height:.95;}
+.bal-sub{font-size:11px;color:rgba(240,220,235,.5);margin-top:4px;}
+.bal-prg{display:flex;height:4px;border-radius:4px;overflow:hidden;margin-bottom:12px;}
+.bp-f{background:var(--gold);opacity:.85;flex:.67;}
+.bp-e{background:rgba(201,168,76,.14);flex:.33;}
+.bal-ft{display:flex;justify-content:space-between;}
+.bal-tier{font-size:11px;color:rgba(201,168,76,.7);}
+.bal-nxt{font-size:11px;color:var(--tdim);}
+.earn-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:0 20px;}
+.ei{background:rgba(200,120,152,.05);border:1px solid rgba(200,120,152,.12);border-radius:14px;padding:12px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;}
+.ei-ic{font-size:19px;}
+.ei-pt{font-family:'Instrument Serif',serif;font-style:italic;font-size:16px;color:var(--gold);}
+.ei-lb{font-size:9.5px;color:var(--tdim);text-align:center;line-height:1.3;}
+.ei-tg{padding:2px 7px;border-radius:100px;background:var(--gf);border:1px solid var(--gb);font-size:8.5px;color:var(--gold);}
+.rtabs{display:flex;gap:6px;padding:0 20px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px;}
+.rtabs::-webkit-scrollbar{display:none;}
+.rt{padding:5px 13px;border-radius:100px;font-size:11px;white-space:nowrap;cursor:pointer;border:1px solid rgba(200,120,152,.2);background:rgba(200,120,152,.05);color:var(--tmid);transition:all .18s;}
+.rt.on{background:rgba(200,120,152,.18);border-color:rgba(200,120,152,.5);color:rgba(232,196,212,.95);}
+.rw{margin:0 20px 9px;background:rgba(200,120,152,.05);border:1px solid rgba(200,120,152,.12);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;}
+.rw-img{width:56px;height:56px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.rw-t{background:rgba(122,184,168,.12);border:1px solid rgba(122,184,168,.22);}
+.rw-l{background:rgba(168,156,212,.1);border:1px solid rgba(168,156,212,.2);}
+.rw-r{background:rgba(200,120,152,.1);border:1px solid rgba(200,120,152,.2);}
+.rw-g{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);}
+.rw-body{flex:1;}
+.rw-studio{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--tdim);margin-bottom:2px;}
+.rw-name{font-family:'Instrument Serif',serif;font-style:italic;font-size:15px;color:var(--ton);line-height:1.2;margin-bottom:3px;}
+.rw-detail{font-size:11px;color:var(--tmid);margin-bottom:7px;}
+.rw-foot{display:flex;align-items:center;justify-content:space-between;}
+.rw-cn{font-family:'Instrument Serif',serif;font-style:italic;font-size:17px;color:var(--gold);}
+.rw-cl{font-size:10px;color:rgba(201,168,76,.6);}
+.rw-btn{padding:6px 14px;border-radius:100px;font-size:11px;letter-spacing:.04em;cursor:pointer;font-family:'Cormorant Garamond',serif;}
+.rw-a{background:linear-gradient(135deg,rgba(200,120,152,.28),rgba(150,70,120,.34));border:1px solid rgba(200,120,152,.42);color:rgba(232,196,212,.93);}
+.rw-d{background:rgba(200,120,152,.04);border:1px solid rgba(200,120,152,.16);color:var(--tdim);}
+.hist{margin:0 20px 7px;background:rgba(200,120,152,.04);border:1px solid rgba(200,120,152,.1);border-radius:13px;padding:11px 13px;display:flex;align-items:center;gap:10px;}
+.hd{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.ht{font-size:12.5px;color:var(--ton);margin-bottom:2px;}
+.hdt{font-size:10.5px;color:var(--tdim);}
+.hp{font-family:'Instrument Serif',serif;font-style:italic;font-size:16px;}
+
+/* ── bottom nav ── */
+.bnav{position:absolute;bottom:0;left:0;right:0;padding:9px 20px 22px;background:linear-gradient(to bottom,transparent,rgba(26,14,28,.97) 28%);display:flex;justify-content:space-around;align-items:center;z-index:10;}
+.bn{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;opacity:.36;transition:opacity .18s;}
+.bn.on{opacity:1;}
+.bn-lbl{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--tmid);}
+.bn.on .bn-lbl{color:var(--rose);}
+.bn-center{width:50px;height:50px;border-radius:50%;background:#000;border:1.5px solid rgba(200,120,152,.4);display:flex;align-items:center;justify-content:center;margin-top:-14px;opacity:1;cursor:pointer;}
+</style>
+
+<div class="shell">
+  <div class="amb a1"></div><div class="amb a2"></div>
+
+  <!-- ══ SPLASH ══ -->
+  <div class="scr on" id="s-splash" style="padding-bottom:0;">
+    <div class="splash-inner">
+      <div class="splash-logo">
+        <img src="/mnt/user-data/uploads/Aura_day_White.png" style="width:60px;height:60px;object-fit:contain;">
+      </div>
+      <div class="splash-title">aura</div>
+      <div class="splash-sub">Your private companion. For every phase, every room, every version of you.</div>
+      <div class="splash-btn" onclick="go('home')">meet aura →</div>
+      <div class="splash-sign">already have an account? <span style="color:var(--rose);cursor:pointer">sign in</span></div>
+    </div>
+  </div>
+
+  <!-- ══ HOME ══ -->
+  <div class="scr" id="s-home">
+    <div class="sbar"><span>9:41</span><span>100%</span></div>
+    <div class="topbar">
+      <div class="tb-left">
+        <span class="tb-greeting">good morning</span>
+        <span class="tb-name">Maya</span>
+      </div>
+      <div class="tb-icons">
+        <div class="notif">
+          <svg width="14" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(200,120,152,.75)" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <div class="notif-dot"></div>
+        </div>
+        <div class="avatar"><img src="/mnt/user-data/uploads/Aura_day_White.png" class="logo-img-sm"></div>
+      </div>
+    </div>
+    <div class="cycle-card">
+      <div class="ring-wrap">
+        <svg width="80" height="80" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(200,120,152,.1)" stroke-width="5"/>
+          <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(200,120,152,.55)" stroke-width="5" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="72" transform="rotate(-90 40 40)"/>
+          <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(201,168,76,.35)" stroke-width="5" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="160" transform="rotate(-90 40 40)" opacity=".6"/>
+        </svg>
+        <div class="ring-center"><span class="ring-day">18</span><span class="ring-lbl">day</span></div>
+      </div>
+      <div>
+        <div class="cycle-phase">Luteal phase</div>
+        <div class="cycle-sub">~10 days until your period. Energy may dip — you're not imagining it.</div>
+        <div class="cycle-pill">ovulation was 4 days ago</div>
+      </div>
+    </div>
+    <div class="sh"><span class="sh-t">aura noticed</span><span class="sh-l">this week →</span></div>
+    <div class="aura-card">
+      <div class="ac-header">
+        <div class="ac-sym"><img src="/mnt/user-data/uploads/Aura_day_White.png" style="width:16px;height:16px;object-fit:contain;"></div>
+        <span class="ac-badge">weekly synthesis · Nov 24</span>
+      </div>
+      <div class="ac-text">"You mentioned fatigue three mornings this week. Your sleep dipped Tuesday and Wednesday — the same days you flagged work stress. These are connected. This pattern has appeared before your last two cycles."</div>
+      <div class="tag-row">
+        <span class="tag tg">fatigue · 3×</span>
+        <span class="tag tt">sleep · dipped</span>
+        <span class="tag tr">pre-cycle pattern</span>
+      </div>
+    </div>
+    <div class="sh" style="padding-top:16px;"><span class="sh-t">this week's breakdown</span><span class="sh-l">all data →</span></div>
+    <div class="ig">
+      <div class="ic sl"><span class="ic-icon">🌙</span><div class="ic-lbl">sleep</div><div class="ic-val">6.8 hrs</div><div class="ic-tr">↑ 0.4 from last week</div><div class="ic-bar"><div class="ic-bf"></div></div></div>
+      <div class="ic en"><span class="ic-icon">⚡</span><div class="ic-lbl">energy</div><div class="ic-val">55/100</div><div class="ic-tr">↓ lower than usual</div><div class="ic-bar"><div class="ic-bf"></div></div></div>
+      <div class="ic mo"><span class="ic-icon">🌊</span><div class="ic-lbl">mood</div><div class="ic-val">steady</div><div class="ic-tr">consistent this cycle</div><div class="ic-bar"><div class="ic-bf"></div></div></div>
+      <div class="ic st"><span class="ic-icon">🌡</span><div class="ic-lbl">stress</div><div class="ic-val">elevated</div><div class="ic-tr">↑ work-linked pattern</div><div class="ic-bar"><div class="ic-bf"></div></div></div>
+    </div>
+    <div class="pf">
+      <div class="pf-icon">✦</div>
+      <div style="flex:1;">
+        <div class="pf-t">Aura noticed something worth knowing</div>
+        <div class="pf-s">Fatigue has spiked in the 3 days before your last 4 cycles. This is a pattern, not a coincidence.</div>
+      </div>
+      <div class="pf-a">›</div>
+    </div>
+    <div class="sh" style="padding-top:14px;"><span class="sh-t">how are you right now?</span></div>
+    <div class="mood-card">
+      <div class="mood-row">
+        <div class="mood-item" onclick="pickMood(this)"><div class="mood-emoji">😴</div><span class="mood-word">tired</span></div>
+        <div class="mood-item" onclick="pickMood(this)"><div class="mood-emoji">😟</div><span class="mood-word">low</span></div>
+        <div class="mood-item on" onclick="pickMood(this)"><div class="mood-emoji">😌</div><span class="mood-word">okay</span></div>
+        <div class="mood-item" onclick="pickMood(this)"><div class="mood-emoji">🙂</div><span class="mood-word">good</span></div>
+        <div class="mood-item" onclick="pickMood(this)"><div class="mood-emoji">✨</div><span class="mood-word">great</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DIARY ══ -->
+  <div class="scr" id="s-diary">
+    <div class="sbar"><span>9:41</span><span>100%</span></div>
+    <div class="j-hdr"><div class="j-ttl">your diary</div><div class="j-new">+ new entry</div></div>
+    <div class="srch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(240,220,235,.3)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>search your entries...</span></div>
+    <div class="frow">
+      <div class="fc on">All</div><div class="fc" onclick="filt(this)">Voice</div><div class="fc" onclick="filt(this)">Text</div><div class="fc" onclick="filt(this)">Symptoms</div><div class="fc" onclick="filt(this)">Mood</div><div class="fc" onclick="filt(this)">Flagged</div>
+    </div>
+    <div class="streak">
+      <div class="stn">12</div>
+      <div class="st-body">
+        <div class="st-t">day streak 🔥</div>
+        <div class="st-s">You've checked in every day this week</div>
+        <div class="st-dots">
+          <div class="sd" style="background:var(--rose);opacity:.82"></div><div class="sd" style="background:var(--rose);opacity:.82"></div><div class="sd" style="background:var(--rose);opacity:.82"></div><div class="sd" style="background:var(--rose);opacity:.82"></div><div class="sd" style="background:var(--rose);opacity:.82"></div><div class="sd" style="background:var(--rose);opacity:.82"></div><div class="sd" style="background:rgba(200,120,152,.18)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="mgrp">
+      <div class="mlbl">November 2024</div>
+      <div class="entry eg">
+        <div class="et-top"><div class="et-meta"><span class="et-date">Mon, Nov 25 · 7:18am</span><div class="et-title">Didn't sleep well, anxious about the 10am</div></div><div class="et-mood" style="background:rgba(201,168,76,.1)">😟</div></div>
+        <div class="et-prev">"Period's two days away. Stomach is tight. Keep replaying what I need to say in the presentation..."</div>
+        <div class="et-foot"><div class="et-tags"><span class="etag tg">pre-cycle</span><span class="etag tr">anxiety</span></div><div class="et-type"><div class="wv-row"><div class="wv" style="height:4px"></div><div class="wv" style="height:10px"></div><div class="wv" style="height:14px"></div><div class="wv" style="height:7px"></div><div class="wv" style="height:11px"></div></div>voice</div></div>
+      </div>
+      <div class="entry et">
+        <div class="et-top"><div class="et-meta"><span class="et-date">Sun, Nov 24 · 9:01pm</span><div class="et-title">Actually felt like myself today</div></div><div class="et-mood" style="background:rgba(122,184,168,.1)">🙂</div></div>
+        <div class="et-prev">Finished the project brief. Went for a walk after lunch and it actually helped. Energy was better.</div>
+        <div class="et-foot"><div class="et-tags"><span class="etag tt">energy up</span><span class="etag tl">movement</span></div><div class="et-type">✏ text</div></div>
+      </div>
+      <div class="entry er">
+        <div class="et-top"><div class="et-meta"><span class="et-date">Fri, Nov 22 · 6:44pm</span><div class="et-title">So tired. The kind that sleep doesn't fix</div></div><div class="et-mood" style="background:rgba(200,120,152,.1)">😴</div></div>
+        <div class="et-prev">"Left the office early. Brain just stopped. I don't know if it's the project or my body. Probably both..."</div>
+        <div class="et-foot"><div class="et-tags"><span class="etag tr">fatigue</span><span class="etag tg">burnout signal</span></div><div class="et-type"><div class="wv-row"><div class="wv" style="height:6px"></div><div class="wv" style="height:12px"></div><div class="wv" style="height:8px"></div><div class="wv" style="height:14px"></div><div class="wv" style="height:5px"></div></div>voice</div></div>
+      </div>
+      <div class="entry el">
+        <div class="et-top"><div class="et-meta"><span class="et-date">Wed, Nov 20 · 9:12pm</span><div class="et-title">Conversation with mom tonight</div></div><div class="et-mood" style="background:rgba(168,156,212,.1)">🌊</div></div>
+        <div class="et-prev">Hard conversation. I didn't say what I meant and I've been replaying it since dinner.</div>
+        <div class="et-foot"><div class="et-tags"><span class="etag tl">relationship</span></div><div class="et-type">✏ text</div></div>
+      </div>
+    </div>
+    <div class="mgrp">
+      <div class="mlbl">October 2024</div>
+      <div class="entry et">
+        <div class="et-top"><div class="et-meta"><span class="et-date">Thu, Oct 31 · 8:02am</span><div class="et-title">First week feeling okay in a while</div></div><div class="et-mood" style="background:rgba(122,184,168,.1)">✨</div></div>
+        <div class="et-prev">Slept 7.5 hours. Woke up without an alarm. Energy held through a 2pm meeting without coffee.</div>
+        <div class="et-foot"><div class="et-tags"><span class="etag tt">good sleep</span><span class="etag tt">energy up</span></div><div class="et-type">✏ text</div></div>
+      </div>
+      <div class="entry eg">
+        <div class="et-top"><div class="et-meta"><span class="et-date">Mon, Oct 28 · 7:30am</span><div class="et-title">Cycle came 6 days late — again</div></div><div class="et-mood" style="background:rgba(200,120,152,.1)">😟</div></div>
+        <div class="et-prev">"Third month in a row. I know I should call my doctor but I keep putting it off. Aura flagged this..."</div>
+        <div class="et-foot"><div class="et-tags"><span class="etag tr">cycle irregular</span><span class="etag tg">⚑ flagged</span></div><div class="et-type"><div class="wv-row"><div class="wv" style="height:8px"></div><div class="wv" style="height:5px"></div><div class="wv" style="height:13px"></div><div class="wv" style="height:6px"></div></div>voice</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CARE — SPECIALISTS TAB ══ -->
+  <div class="scr" id="s-care">
+    <div class="sbar"><span>9:41</span><span>100%</span></div>
+    <div class="topbar"><div class="tb-title">care &amp; consult</div><div class="tb-pts"><span class="pts-num">142</span><span class="pts-lbl">pts</span></div></div>
+    <div class="tabs"><div class="tab on" onclick="careTab('s-care')">specialists</div><div class="tab" onclick="careTab('s-credits')">my credits</div></div>
+    <div class="rec-banner">
+      <div class="rb-icon">✦</div>
+      <div>
+        <div class="rb-tag">aura suggests</div>
+        <div class="rb-text">Based on your fatigue pattern and cycle timing, an endocrinologist could give you really useful context right now.</div>
+        <div class="rb-cta">see why →</div>
+      </div>
+    </div>
+    <div class="sh"><span class="sh-t">recommended for you</span><span class="sh-l">see all →</span></div>
+    <div class="spec">
+      <div class="sp-top"><div class="sp-av sp-av-t">👩‍⚕️<div class="sp-badge">✓</div></div><div class="sp-info"><div class="sp-name">Dr. Priya Nair</div><div class="sp-role">Endocrinologist · PCOS & Hormonal Health</div><div class="sp-tags"><span class="tag tt" style="font-size:10px;padding:3px 9px;">PCOS</span><span class="tag tt" style="font-size:10px;padding:3px 9px;">thyroid</span><span class="tag tt" style="font-size:10px;padding:3px 9px;">hormones</span></div></div></div>
+      <div class="sp-mid"><div style="display:flex;align-items:center;gap:5px;flex:1;"><div class="sp-stars"><span class="sp-star" style="color:var(--gold)">★</span><span class="sp-star" style="color:var(--gold)">★</span><span class="sp-star" style="color:var(--gold)">★</span><span class="sp-star" style="color:var(--gold)">★</span><span class="sp-star" style="color:var(--gold)">★</span></div><span class="sp-rn">4.9</span><span class="sp-rc">(214)</span></div><span class="sp-next">Next: <span>Today 3pm</span></span></div>
+      <div class="sp-bot"><div class="sp-cost"><span class="sp-cn">10</span><span class="sp-cl"> credits</span></div><div class="sp-bk">book now</div></div>
+    </div>
+    <div class="spec">
+      <div class="sp-top"><div class="sp-av sp-av-l">🧠<div class="sp-badge">✓</div></div><div class="sp-info"><div class="sp-name">Dr. Aisha Mehta</div><div class="sp-role">Therapist · Burnout & Cycle-Aware Care</div><div class="sp-tags"><span class="tag tl" style="font-size:10px;padding:3px 9px;">burnout</span><span class="tag tl" style="font-size:10px;padding:3px 9px;">anxiety</span><span class="tag tl" style="font-size:10px;padding:3px 9px;">work stress</span></div></div></div>
+      <div class="sp-mid"><div style="display:flex;align-items:center;gap:5px;flex:1;"><div class="sp-stars"><span class="sp-star" style="color:var(--gold)">★</span><span class="sp-star" style="color:var(--gold)">★</span><span class="sp-star" style="color:var(--gold)">★</span><span class="sp-star" style="color:var(--gold)">★</span><span class="sp-star" style="color:rgba(201,168,76,.28)">★</span></div><span class="sp-rn">4.7</span><span class="sp-rc">(98)</span></div><span class="sp-next">Next: <span>Tomorrow 11am</span></span></div>
+      <div class="sp-bot"><div class="sp-cost"><span class="sp-cn">10</span><span class="sp-cl"> credits</span></div><div class="sp-bk">book now</div></div>
+    </div>
+    <div class="spec">
+      <div class="sp-top"><div class="sp-av sp-av-r">👩‍⚕️<div class="sp-badge">✓</div></div><div class="sp-info"><div class="sp-name">Dr. Sonal Gupta</div><div class="sp-role">Gynaecologist · Reproductive Health</div><div class="sp-tags"><span class="tag tr" style="font-size:10px;padding:3px 9px;">cycles</span><span class="tag tr" style="font-size:10px;padding:3px 9px;">fertility</span><span class="tag tr" style="font-size:10px;padding:3px 9px;">PCOS</span></div></div></div>
+      <div class="sp-mid"><div style="display:flex;align-items:center;gap:5px;flex:1;"><div class="sp-stars"><span class="sp-star" style="color:var(--gold)">★</span><span class="sp-star" style="color:var(--gold)">★</span><span class="sp-star" style="color:var(--gold)">★</span><span class="sp-star" style="color:var(--gold)">★</span><span class="sp-star" style="color:rgba(201,168,76,.28)">★</span></div><span class="sp-rn">4.8</span><span class="sp-rc">(176)</span></div><span class="sp-next">Next: <span>Wed 2pm</span></span></div>
+      <div class="sp-bot"><div class="sp-cost"><span class="sp-cn">10</span><span class="sp-cl"> credits</span></div><div class="sp-bk">book now</div></div>
+    </div>
+    <div class="sh"><span class="sh-t">your past consults</span></div>
+    <div class="past"><div class="past-av" style="background:rgba(122,184,168,.12);border:1px solid rgba(122,184,168,.24);">👩‍⚕️</div><div style="flex:1;"><div class="past-name">Dr. Priya Nair</div><div class="past-date">Oct 14 · Thyroid & fatigue follow-up</div></div><div class="past-action">notes →</div></div>
+    <div class="past"><div class="past-av" style="background:rgba(168,156,212,.1);border:1px solid rgba(168,156,212,.22);">🧠</div><div style="flex:1;"><div class="past-name">Dr. Aisha Mehta</div><div class="past-date">Sep 28 · Burnout session</div></div><div class="past-action">notes →</div></div>
+  </div>
+
+  <!-- ══ CREDITS TAB ══ -->
+  <div class="scr" id="s-credits">
+    <div class="sbar"><span>9:41</span><span>100%</span></div>
+    <div class="topbar"><div class="tb-title">care &amp; consult</div><div class="tb-pts"><span class="pts-num">142</span><span class="pts-lbl">pts</span></div></div>
+    <div class="tabs"><div class="tab" onclick="careTab('s-care')">specialists</div><div class="tab on" onclick="careTab('s-credits')">my credits</div></div>
+    <div class="bal-card">
+      <div class="bal-top">
+        <div><div class="bal-lbl">aura points balance</div><div class="bal-num">142</div><div class="bal-sub">≈ 14 teleconsult credits · 3 fitness classes</div></div>
+        <svg width="50" height="50" viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="none" stroke="rgba(201,168,76,.14)" stroke-width="4"/><circle cx="26" cy="26" r="22" fill="none" stroke="rgba(201,168,76,.7)" stroke-width="4" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="46" transform="rotate(-90 26 26)"/><text x="26" y="30" text-anchor="middle" font-size="11" fill="rgba(201,168,76,.85)" font-family="serif" font-style="italic">67%</text></svg>
+      </div>
+      <div style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(201,168,76,.5);margin-bottom:7px;">progress to Gold · 58 pts to go</div>
+      <div class="bal-prg"><div class="bp-f"></div><div class="bp-e"></div></div>
+      <div class="bal-ft" style="margin-top:9px;"><span class="bal-tier">✦ Silver tier</span><span class="bal-nxt">200 pts = Gold ✦✦</span></div>
+    </div>
+    <div class="sh"><span class="sh-t">earn points</span><span class="sh-l">history →</span></div>
+    <div class="earn-grid">
+      <div class="ei"><span class="ei-ic">🎙</span><span class="ei-pt">+10</span><span class="ei-lb">voice journal</span><span class="ei-tg">daily</span></div>
+      <div class="ei"><span class="ei-ic">✏️</span><span class="ei-pt">+5</span><span class="ei-lb">text entry</span><span class="ei-tg">daily</span></div>
+      <div class="ei"><span class="ei-ic">📋</span><span class="ei-pt">+5</span><span class="ei-lb">symptom log</span><span class="ei-tg">daily</span></div>
+      <div class="ei"><span class="ei-ic">🌅</span><span class="ei-pt">+3</span><span class="ei-lb">morning check-in</span><span class="ei-tg">daily</span></div>
+      <div class="ei"><span class="ei-ic">📊</span><span class="ei-pt">+15</span><span class="ei-lb">weekly review</span><span class="ei-tg">weekly</span></div>
+      <div class="ei"><span class="ei-ic">💊</span><span class="ei-pt">+10</span><span class="ei-lb">teleconsult</span><span class="ei-tg">per session</span></div>
+    </div>
+    <div class="sh" style="padding-top:16px;"><span class="sh-t">redeem</span></div>
+    <div class="rtabs">
+      <div class="rt on">Fitness</div><div class="rt" onclick="rTab(this)">Teleconsult</div><div class="rt" onclick="rTab(this)">Wellness</div><div class="rt" onclick="rTab(this)">Wearables</div>
+    </div>
+    <div class="rw"><div class="rw-img rw-t">🧘</div><div class="rw-body"><div class="rw-studio">CorePower Yoga · 3 locations</div><div class="rw-name">60-min flow class</div><div class="rw-detail">Luteal phase friendly · low impact</div><div class="rw-foot"><div><span class="rw-cn">45</span><span class="rw-cl"> pts</span></div><div class="rw-btn rw-a">redeem</div></div></div></div>
+    <div class="rw"><div class="rw-img rw-l">💃</div><div class="rw-body"><div class="rw-studio">Studio B · Dance fitness</div><div class="rw-name">Dance cardio drop-in</div><div class="rw-detail">High energy · follicular phase pick</div><div class="rw-foot"><div><span class="rw-cn">40</span><span class="rw-cl"> pts</span></div><div class="rw-btn rw-a">redeem</div></div></div></div>
+    <div class="rw"><div class="rw-img rw-r">🏋️</div><div class="rw-body"><div class="rw-studio">Form Strength Studio</div><div class="rw-name">Strength &amp; conditioning</div><div class="rw-detail">Best in ovulatory phase</div><div class="rw-foot"><div><span class="rw-cn">50</span><span class="rw-cl"> pts</span></div><div class="rw-btn rw-a">redeem</div></div></div></div>
+    <div class="rw" style="opacity:.6;"><div class="rw-img rw-g">🌊</div><div class="rw-body"><div class="rw-studio">Flow Pilates · Gold tier</div><div class="rw-name">Reformer pilates class</div><div class="rw-detail">Unlock at Gold tier</div><div class="rw-foot"><div><span class="rw-cn">60</span><span class="rw-cl"> pts</span></div><div class="rw-btn rw-d">locked ✦✦</div></div></div></div>
+    <div class="sh" style="padding-top:4px;"><span class="sh-t">recent activity</span></div>
+    <div class="hist"><div class="hd" style="background:var(--rose)"></div><div style="flex:1;"><div class="ht">Voice journal — morning check-in</div><div class="hdt">Today · 7:18am</div></div><div class="hp" style="color:var(--gold)">+10</div></div>
+    <div class="hist"><div class="hd" style="background:var(--teal)"></div><div style="flex:1;"><div class="ht">Weekly synthesis completed</div><div class="hdt">Nov 24 · Sunday</div></div><div class="hp" style="color:var(--gold)">+15</div></div>
+    <div class="hist"><div class="hd" style="background:var(--lav)"></div><div style="flex:1;"><div class="ht">Redeemed — CorePower Yoga</div><div class="hdt">Nov 22</div></div><div class="hp" style="color:rgba(200,120,152,.65)">-45</div></div>
+    <div class="hist"><div class="hd" style="background:var(--rose)"></div><div style="flex:1;"><div class="ht">Symptom log · fatigue + bloating</div><div class="hdt">Nov 22 · 6:44pm</div></div><div class="hp" style="color:var(--gold)">+5</div></div>
+  </div>
+
+  <!-- ── bottom nav ── -->
+  <div class="bnav">
+    <div class="bn" id="bn-home" onclick="go('home')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="rgba(240,220,235,.35)" stroke="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span class="bn-lbl">home</span>
+    </div>
+    <div class="bn" id="bn-insights" onclick="go('home')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="rgba(240,220,235,.35)" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+      <span class="bn-lbl">insights</span>
+    </div>
+    <div class="bn-center" onclick="go('home')">
+      <img src="/mnt/user-data/uploads/Aura_day_White.png" style="width:32px;height:32px;object-fit:contain;">
+    </div>
+    <div class="bn" id="bn-diary" onclick="go('diary')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="rgba(240,220,235,.35)" stroke-width="1.6" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span class="bn-lbl">diary</span>
+    </div>
+    <div class="bn" id="bn-care" onclick="go('care')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="rgba(240,220,235,.35)" stroke-width="1.6" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      <span class="bn-lbl">care</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const screens={home:'s-home',diary:'s-diary',care:'s-care',credits:'s-credits'};
+const navMap={home:'bn-home',diary:'bn-diary',care:'bn-care'};
+
+function go(dest){
+  Object.values(screens).forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.classList.remove('on');
+  });
+  document.getElementById('s-splash')?.classList.remove('on');
+  const target=screens[dest]||('s-'+dest);
+  const el=document.getElementById(target);
+  if(el){el.classList.add('on');el.scrollTop=0;}
+  document.querySelectorAll('.bn').forEach(b=>b.classList.remove('on'));
+  const bnId=navMap[dest]||navMap[dest==='credits'?'care':dest];
+  if(bnId){
+    const bn=document.getElementById(bnId);
+    if(bn)bn.classList.add('on');
+  }
+}
+
+function careTab(screenId){
+  document.getElementById('s-care')?.classList.remove('on');
+  document.getElementById('s-credits')?.classList.remove('on');
+  const el=document.getElementById(screenId);
+  if(el){el.classList.add('on');el.scrollTop=0;}
+  document.querySelectorAll('.bn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('bn-care')?.classList.add('on');
+}
+
+function filt(el){
+  document.querySelectorAll('.fc').forEach(f=>f.classList.remove('on'));
+  el.classList.add('on');
+}
+function rTab(el){
+  document.querySelectorAll('.rt').forEach(r=>r.classList.remove('on'));
+  el.classList.add('on');
+}
+function pickMood(el){
+  document.querySelectorAll('.mood-item').forEach(m=>m.classList.remove('on'));
+  el.classList.add('on');
+}
+</script>
